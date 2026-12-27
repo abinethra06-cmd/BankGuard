@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- The controller is created in Navigator, so that it can receive the services through its constructor. -->
+<StackPane xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bankguard.controller.LoginController" styleClass="start">
+  <padding><Insets topRightBottomLeft="24"/></padding>
+  <VBox styleClass="card" spacing="14" maxWidth="430" maxHeight="-Infinity">
+    <Label text="Log in to BankGuard" styleClass="page-title"/>
+    <VBox fx:id="messages"/>
+    <VBox spacing="5">
+      <Label text="Email" styleClass="field-label"/>
+      <TextField fx:id="email" promptText="name@example.com"/>
+    </VBox>
+    <VBox spacing="5">
+      <Label text="Password" styleClass="field-label"/>
+      <PasswordField fx:id="password" onAction="#login"/>
+    </VBox>
+    <VBox spacing="5">
+      <Label text="Simulated device" styleClass="field-label"/>
+      <ComboBox fx:id="device" maxWidth="Infinity"/>
+      <Label text="BankGuard cannot see your real device. Your choice is only used by the fraud rules." styleClass="muted, small" wrapText="true"/>
+    </VBox>
+    <Button fx:id="submit" text="Log in" onAction="#login" maxWidth="Infinity" styleClass="primary"/>
+    <VBox fx:id="demoBox" spacing="8" styleClass="panel"/>
+    <HBox spacing="14">
+      <Button text="Open an account" onAction="#register" styleClass="link"/>
+      <Button text="Login is locked" onAction="#unlock" styleClass="link"/>
+      <Button text="Back" onAction="#back" styleClass="link"/>
+    </HBox>
+  </VBox>
+</StackPane>

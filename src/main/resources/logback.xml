@@ -1,0 +1,22 @@
+<configuration>
+  <!-- The log contains technical errors only: no passwords, PINs, codes or request contents. -->
+  <property name="LOG_DIR" value="${BANKGUARD_LOGS:-${user.home}/.bankguard/logs}"/>
+  <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${LOG_DIR}/bankguard.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_DIR}/bankguard.%d.log</fileNamePattern>
+      <maxHistory>14</maxHistory>
+    </rollingPolicy>
+    <encoder><pattern>%d %-5level [%thread] %logger{30} - %msg%n</pattern></encoder>
+  </appender>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter"><level>WARN</level></filter>
+    <encoder><pattern>%d{HH:mm:ss} %-5level %msg%n%ex{short}</pattern></encoder>
+  </appender>
+  <logger name="org.apache.pdfbox" level="ERROR"/>
+  <logger name="org.apache.fontbox" level="ERROR"/>
+  <root level="INFO">
+    <appender-ref ref="FILE"/>
+    <appender-ref ref="CONSOLE"/>
+  </root>
+</configuration>
